@@ -1,0 +1,43 @@
+{
+	"name": "@battery/dashboard",
+	"version": "0.0.1",
+	"description": "Battery admin dashboard",
+	"private": true,
+	"scripts": {
+		"build": "next build",
+		"dev": "next dev",
+		"start": "next start",
+		"test": "vitest run",
+		"test:e2e": "playwright test",
+		"test:e2e:ui": "playwright test --ui",
+		"lint": "biome check src/ app/",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@battery/shared": "workspace:*",
+		"@phosphor-icons/react": "^2.1.0",
+		"@supabase/ssr": "^0.5.0",
+		"@supabase/supabase-js": "^2.46.0",
+		"@tailwindcss/postcss": "^4.1.18",
+		"@workos-inc/node": "^7.0.0",
+		"class-variance-authority": "^0.7.1",
+		"clsx": "^2.1.1",
+		"next": "^15.1.0",
+		"react": "^19.0.0",
+		"react-dom": "^19.0.0",
+		"tailwind-merge": "^3.4.0"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.57.0",
+		"@types/node": "^22.0.0",
+		"@types/react": "^19.0.0",
+		"@types/react-dom": "^19.0.0",
+		"autoprefixer": "^10.4.23",
+		"jsdom": "^27.4.0",
+		"playwright": "^1.57.0",
+		"postcss": "^8.5.6",
+		"tailwindcss": "^4.1.18",
+		"typescript": "^5.7.0",
+		"vitest": "^2.1.0"
+	}
+}

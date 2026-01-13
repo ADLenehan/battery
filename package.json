@@ -1,0 +1,25 @@
+{
+	"name": "battery",
+	"private": true,
+	"scripts": {
+		"build": "turbo run build",
+		"test": "turbo run test",
+		"lint": "turbo run lint",
+		"typecheck": "turbo run typecheck",
+		"dev": "turbo run dev",
+		"format": "biome format --write .",
+		"check": "biome check ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^1.9.0",
+		"@supabase/supabase-js": "^2.46.0",
+		"dotenv": "^17.2.3",
+		"tsx": "^4.21.0",
+		"turbo": "^2.3.0",
+		"typescript": "^5.7.0"
+	},
+	"packageManager": "pnpm@9.15.0",
+	"engines": {
+		"node": ">=20"
+	}
+}

@@ -1,0 +1,30 @@
+{
+	"name": "@battery/scanner",
+	"version": "0.0.1",
+	"description": "Framework detection and credential scanning for Battery",
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"import": "./dist/index.js",
+			"types": "./dist/index.d.ts"
+		}
+	},
+	"scripts": {
+		"build": "tsup src/index.ts --format esm --dts",
+		"dev": "tsup src/index.ts --format esm --watch",
+		"test": "vitest run",
+		"lint": "biome check src/",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@battery/shared": "workspace:*"
+	},
+	"devDependencies": {
+		"@types/node": "^22.0.0",
+		"tsup": "^8.3.0",
+		"typescript": "^5.7.0",
+		"vitest": "^2.1.0"
+	}
+}

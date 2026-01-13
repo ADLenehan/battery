@@ -1,0 +1,41 @@
+{
+	"enabledPlugins": {
+		"ralph-wiggum@claude-plugins-official": true
+	},
+	"hooks": {
+		"PreToolUse": [
+			{
+				"matcher": "Edit|Write",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null); if [ \"$branch\" = \"main\" ] || [ \"$branch\" = \"master\" ]; then echo '{\"block\": true, \"message\": \"Cannot edit files on main branch. Create a feature branch first.\"}'; else echo '{}'; fi",
+						"timeout": 5
+					}
+				]
+			}
+		],
+		"PostToolUse": [
+			{
+				"matcher": "Edit|Write",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "if [[ \"$CLAUDE_TOOL_ARG_file_path\" =~ \\.(ts|tsx)$ ]]; then pnpm biome format --write \"$CLAUDE_TOOL_ARG_file_path\" 2>/dev/null || true; fi",
+						"timeout": 30
+					}
+				]
+			},
+			{
+				"matcher": "Write",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "if [[ \"$CLAUDE_TOOL_ARG_file_path\" =~ \\.(ts|tsx)$ ]]; then pnpm typecheck 2>&1 | head -50 || true; fi",
+						"timeout": 60
+					}
+				]
+			}
+		]
+	}
+}
